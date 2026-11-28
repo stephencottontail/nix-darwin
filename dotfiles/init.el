@@ -88,3 +88,5 @@
 (setenv "DTK_PROGRAM" "swiftmac")
 (load-file "/Users/stephen/.config/emacs/site-lisp/emacspeak/lisp/emacspeak-setup.el")
 
+(add-to-list 'exec-path "/run/current-system/sw/bin")
+

@@ -226,6 +226,7 @@
                     hash = "sha256-2eqY1MebzsDOpf3YEHy6o31TbpLA2iIPZMMVrscLYMk=";
                   };
                 }))
+                epkgs.cider
                 epkgs.envrc
                 epkgs.magit
                 epkgs.org
