@@ -168,14 +168,6 @@
       homeConfiguration =
         { lib, pkgs, ... }:
         let
-          vscode-paredit = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
-            mktplcRef = {
-              name = "paredit-redex";
-              publisher = "KaiErikNiermann";
-              version = "0.1.0";
-              sha256 = "sha256-SRYowxLz4Ae5Fm66CTEaJBywzWsvXQFIHt7C7elxrN8=";
-            };
-          };
           grammars = [
             pkgs.tree-sitter-grammars.tree-sitter-typescript
             pkgs.tree-sitter-grammars.tree-sitter-tsx
@@ -264,6 +256,8 @@
                   continue.continue
                 ];
                 userSettings = {
+                  "telemetry.telemetryLevel" = "off";
+                  "calva.outputViews.accessibilitySupport" = "on";
                   "editor.accessibilitySupport" = "on";
                   "editor.guides.indentation" = false;
                   # Optimizes how screen readers handle inline code suggestions
@@ -277,6 +271,7 @@
                   };
                   "terminal.integrated.accessibleViewFocusOnCommandExecution" = true;
                   # Controls how chat or terminal screen reader changes are announced
+                  "terminal.integrated.initialHint" = false;
                   "accessibility.verbosity.terminal" = true;
                   "workbench.colorTheme" = "Default High Contrast";
                   "calva.outputDestinations" = {
