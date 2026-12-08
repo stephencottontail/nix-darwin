@@ -95,8 +95,7 @@
             pkgs.direnv
             pkgs.sciteco
             pkgs.ibiblio-teco
-            pkgs.clojure
-            pkgs.racket
+            pkgs.chez
             pkgs.groff
             pkgs.groff.perl
             pkgs.nodejs_24
@@ -168,6 +167,22 @@
       homeConfiguration =
         { lib, pkgs, ... }:
         let
+          vscode-scheme = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
+            mktplcRef = {
+              name = "vscode-scheme-repl";
+              publisher = "release-candidate";
+              version = "0.7.4";
+              sha256 = "sha256-Pfy0aJXq8I53o5mG4dfzyqsyLQX0bs+phBgN46yU/Yw=";
+            };
+          };
+          vscode-paredit = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
+            mktplcRef = {
+              name = "paredit-redex";
+              publisher = "KaiErikNiermann";
+              version = "0.1.0";
+              sha256 = "sha256-SRYowxLz4Ae5Fm66CTEaJBywzWsvXQFIHt7C7elxrN8=";
+            };
+          };
           grammars = [
             pkgs.tree-sitter-grammars.tree-sitter-typescript
             pkgs.tree-sitter-grammars.tree-sitter-tsx
@@ -252,13 +267,15 @@
               package = pkgs.vscode;
               profiles.default = {
                 extensions = with pkgs.vscode-extensions; [
-                  betterthantomorrow.calva
                   continue.continue
+                  tuttieee.emacs-mcx
+                  vscode-paredit
+                  vscode-scheme
                 ];
                 userSettings = {
-                  "telemetry.telemetryLevel" = "off";
-                  "calva.outputViews.accessibilitySupport" = "on";
                   "editor.accessibilitySupport" = "on";
+                  "editor.fontFamily" = "Atkinson Hyperlegible";
+                  "editor.fontSize" = 18;
                   "editor.guides.indentation" = false;
                   # Optimizes how screen readers handle inline code suggestions
                   "editor.inlineSuggest.showToolbar" = "always";
@@ -269,23 +286,12 @@
                     "comments" = "off";
                     "strings" = "off";
                   };
+                  "telemetry.telemetryLevel" = "off";
                   "terminal.integrated.accessibleViewFocusOnCommandExecution" = true;
-                  # Controls how chat or terminal screen reader changes are announced
-                  "terminal.integrated.initialHint" = false;
+                  "terminal.integrated.fontFamily" = "monospace";
+                  "terminal.integrated.fontSize" = 18;
                   "accessibility.verbosity.terminal" = true;
                   "workbench.colorTheme" = "Default High Contrast";
-                  "calva.outputDestinations" = {
-                    "calva.redirectServerOutputToRepl" = false;
-                    "evalResults" = [
-                      "output-sidebar"
-                    ];
-                    "evalOutput" = [
-                      "output-sidebar"
-                    ];
-                    "otherOutput" = [
-                      "output-sidebar"
-                    ];
-                  };
                 };
               };
             };
