@@ -144,7 +144,7 @@
           # Extra environment variables
           environment.variables = {
             PLAN9 = "$HOME/.local/plan9port";
-            PATH = "$PATH:/Users/stephen/bin";
+            PATH = "$HOME/bin:$PATH";
             ROS_LISP = "sbcl-bin/system";
             ROSWELL_HOME = "$HOME/.config/roswell";
           };
@@ -167,13 +167,17 @@
       homeConfiguration =
         { lib, pkgs, ... }:
         let
-          vscode-scheme = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
-            mktplcRef = {
-              name = "vscode-scheme-repl";
-              publisher = "release-candidate";
-              version = "0.7.4";
-              sha256 = "sha256-Pfy0aJXq8I53o5mG4dfzyqsyLQX0bs+phBgN46yU/Yw=";
-            };
+          # TODO: I can't figure out how to pull the extension source and
+          # apply my custom patch; I get errors about Nix being unable to
+          # pull dependencies from the cache. For now, I build the
+          # patched extension manually.
+          vscode-scheme = pkgs.vscode-utils.buildVscodeExtension rec {
+            pname = "chez-scheme-repl";
+            version = "0.7.4";
+            vscodeExtPublisher = "release-candidate";
+            vscodeExtName = "vscode-scheme-repl";
+            vscodeExtUniqueId = "${vscodeExtPublisher}.${vscodeExtName}";
+            src = ./extensions/vscode-scheme-repl-0.7.4.vsix;
           };
           vscode-paredit = pkgs.vscode-utils.buildVscodeMarketplaceExtension {
             mktplcRef = {
